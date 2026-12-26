@@ -22,19 +22,17 @@
     "node": ">=22.13.0"
   },
   "overrides": {
-    "@ethersproject/providers": {
-      "ws": "8.22.0"
-    },
     "adm-zip": "0.6.1",
     "serialize-javascript": "7.1.2",
     "tmp": "0.2.7",
-    "undici": "6.29.1",
-    "vite": "8.3.6",
+    "undici": "6.29.2",
+    "vite": "8.3.7",
     "hardhat-watcher": {
       "chokidar": "4.0.3"
     },
     "@elizaos/core": {
       "pdfjs-dist": "6.4.299"
-    }
+    },
+    "ws@8": "8.23.4"
   }
 }

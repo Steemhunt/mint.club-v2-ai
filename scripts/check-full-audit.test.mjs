@@ -170,7 +170,9 @@ test('pins patched transitive tooling without duplicate root dependencies', () =
   );
   assert.equal(admZip.dev, true);
   assert.equal(admZip.peer, true);
-  assert.deepEqual(versionsFor('undici'), ['6.29.1']);
+  assert.deepEqual(versionsFor('undici'), ['6.29.2']);
+  assert.deepEqual(versionsFor('vite'), ['8.3.7']);
+  assert.deepEqual(versionsFor('ws').sort(), ['7.5.16', '8.23.4']);
   assert.equal(manifest.overrides['hardhat-watcher'].chokidar, '4.0.3');
   assert.deepEqual(versionsFor('chokidar'), ['4.0.3']);
   assert.deepEqual(versionsFor('braces'), []);

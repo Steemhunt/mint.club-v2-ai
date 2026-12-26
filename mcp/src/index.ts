@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'child_process';
+import { existsSync, realpathSync } from 'node:fs';
 import { createRequire } from 'module';
 import { pathToFileURL } from 'url';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
@@ -427,7 +428,7 @@ export function resolveCliInvocation(argv: string[]): {
     return { command: process.execPath, args: [cliEntrypoint, ...argv] };
   } catch {
     throw new Error(
-      '@mint.club/v2-cli 2.x is not installed; reinstall @mint.club/v2-mcp with production dependencies',
+      'Reinstall @mint.club/v2-mcp with its required @mint.club/v2-cli dependency',
     );
   }
 }
@@ -500,8 +501,9 @@ async function main() {
   console.error('Mint Club MCP server running on stdio');
 }
 
-const entrypoint = process.argv[1]
-  ? pathToFileURL(process.argv[1]).href
+// npm starts this executable through a .bin symlink. Node resolves the module URL.
+const entrypoint = process.argv[1] && existsSync(process.argv[1])
+  ? pathToFileURL(realpathSync(process.argv[1])).href
   : undefined;
 if (!process.env.SMITHERY_SCAN && entrypoint === import.meta.url) {
   main().catch((error) => {

@@ -65,7 +65,7 @@ export type ChainConfig = {
   usdToken: Address | null;
 };
 
-export const robinhood = defineChain({
+export const robinhood: Chain = defineChain({
   id: 4663,
   name: 'Robinhood Chain',
   network: 'robinhood',
@@ -95,7 +95,7 @@ export const robinhood = defineChain({
   },
 });
 
-export const elysium = defineChain({
+export const elysium: Chain = defineChain({
   id: 99901,
   name: 'Elysium',
   network: 'elysium',

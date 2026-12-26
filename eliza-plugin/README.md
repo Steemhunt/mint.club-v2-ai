@@ -32,7 +32,9 @@ There is no general-purpose DEX swap action. Zap routing checks only direct and 
 npm install @mint.club/v2-eliza-plugin
 ```
 
-Requires Node.js 22.13 or later and an ElizaOS project compatible with `@elizaos/core ^1.7.2`. The plugin installs a compatible `@mint.club/v2-cli` 2.x runtime dependency automatically.
+Requires Node.js 22.13 or later and an ElizaOS project compatible with `@elizaos/core ^1.7.2`. The plugin installs a compatible `@mint.club/v2-cli` 3.x runtime dependency automatically.
+
+Check `npm ls pdfjs-dist` in the host application. ElizaOS 1.7.2 can install PDF.js 5.7.284 through its own dependencies. The plugin does not process PDFs. The workspace tests use a host-level override for `@elizaos/core` with `pdfjs-dist` 6.4.299. npm does not apply that override to consuming applications. Test PDF compatibility in your host before changing its dependency tree.
 
 Add the plugin to an ElizaOS character configuration:
 

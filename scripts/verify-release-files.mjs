@@ -4,6 +4,7 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  symlinkSync,
 } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -154,6 +155,27 @@ for (const workspace of bundledWorkspaces) {
         ],
         { cwd: workspaceRoot, encoding: 'utf8', stdio: 'pipe' },
       );
+      const bin = resolve(temporaryBuild, 'mintclub-mcp');
+      symlinkSync(entrypoint, bin);
+      const request = {
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'initialize',
+        params: {
+          protocolVersion: '2025-06-18',
+          capabilities: {},
+          clientInfo: { name: 'release-check', version: '1' },
+        },
+      };
+      const reply = execFileSync(process.execPath, [bin], {
+        input: JSON.stringify(request) + '\n',
+        encoding: 'utf8',
+        stdio: 'pipe',
+        timeout: 5000,
+      });
+      if (!reply || JSON.parse(reply).result?.serverInfo?.version !== manifest.version) {
+        throw new Error('MCP failed to initialize through the npm bin symlink');
+      }
     }
   } finally {
     rmSync(temporaryBuild, { recursive: true, force: true });

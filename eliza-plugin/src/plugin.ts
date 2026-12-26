@@ -37,7 +37,7 @@ export function resolveCliInvocation(argv: string[]): {
     return { command: process.execPath, args: [cliEntrypoint, ...argv] };
   } catch {
     throw new Error(
-      '@mint.club/v2-cli 2.x is not installed; reinstall @mint.club/v2-eliza-plugin with production dependencies',
+      'Reinstall @mint.club/v2-eliza-plugin with its required @mint.club/v2-cli dependency',
     );
   }
 }
